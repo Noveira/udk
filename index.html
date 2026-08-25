@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17132b" />
+  <meta name="description" content="Sugar Nova - modern offline match-3 puzzle game" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>Sugar Nova</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+
+    <section id="bootScreen" class="screen boot-screen active" aria-label="Yükleniyor">
+      <div class="boot-card glass">
+        <div class="logo-orb"><span>✦</span></div>
+        <h1>Sugar Nova</h1>
+        <p>Sweet worlds are waking up.</p>
+        <div class="loader"><i></i></div>
+        <div id="bootText" class="boot-text">Noveira.</div>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="screen map-screen">
+      <header class="topbar glass">
+        <div>
+          <span class="eyebrow">SUGAR NOVA</span>
+          <h2>Dreamy Trail</h2>
+        </div>
+        <div class="top-actions">
+          <button id="installBtn" class="icon-btn install hidden" title="Uygulamayı yükle">＋</button>
+          <button id="settingsBtn" class="icon-btn" title="Ayarlar">⚙</button>
+        </div>
+      </header>
+
+      <main class="map-wrap">
+        <div class="map-sky-stars" aria-hidden="true"></div>
+        <div id="mapPath" class="map-path"></div>
+      </main>
+
+      <footer class="map-footer glass">
+        <div class="stat-pill"><span>★</span><strong id="totalStars">0</strong><small>Yıldız</small></div>
+        <div class="stat-pill"><span>◆</span><strong id="completedLevels">0</strong><small>Bölüm</small></div>
+        <button id="resetProgressBtn" class="soft-btn">Sıfırla</button>
+      </footer>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-header glass">
+        <button id="backToMapBtn" class="icon-btn" title="Haritaya dön">‹</button>
+        <div class="level-title">
+          <span id="worldName" class="eyebrow">DREAMY TRAIL</span>
+          <h2>Bölüm <span id="levelNumber">1</span></h2>
+        </div>
+        <button id="soundBtn" class="icon-btn" title="Sesi aç/kapat">🔊</button>
+      </header>
+
+      <section class="hud glass">
+        <div class="hud-item">
+          <span>HEDEF</span>
+          <strong id="targetText">3.000</strong>
+        </div>
+        <div class="hud-item score-main">
+          <span>SKOR</span>
+          <strong id="scoreText">0</strong>
+          <div class="star-meter"><i id="starMeterFill"></i><b class="s1">★</b><b class="s2">★</b><b class="s3">★</b></div>
+        </div>
+        <div class="hud-item">
+          <span>HAMLE</span>
+          <strong id="movesText">20</strong>
+        </div>
+      </section>
+
+      <main class="game-main">
+        <div id="objectiveBanner" class="objective-banner glass"></div>
+        <div class="board-stage">
+          <div id="comboBadge" class="combo-badge">Sweet x2</div>
+          <div id="board" class="board" role="grid" aria-label="Match 3 oyun tahtası"></div>
+          <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+        </div>
+        <div class="tip">Yan yana iki şekeri sürükle veya dokunarak seç. 3+ eşleştir.</div>
+      </main>
+    </section>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+      <div id="modal" class="modal glass"></div>
+    </div>
+
+    <div id="transition" class="transition hidden">
+      <div class="transition-orb">✦</div>
+      <strong id="transitionText">Noveira...</strong>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
